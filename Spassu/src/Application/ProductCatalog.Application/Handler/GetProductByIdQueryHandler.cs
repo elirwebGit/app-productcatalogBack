@@ -1,6 +1,4 @@
-﻿using ProductCatalog.Application.Command;
-using ProductCatalog.Domain.Entities;
-using ProductCatalog.Domain.Repositories;
+﻿using ProductCatalog.Domain.Repositories;
 
 namespace ProductCatalog.Application.Handler
 {

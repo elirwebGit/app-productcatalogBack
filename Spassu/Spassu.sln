@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36414.22 d17.14
+VisualStudioVersion = 17.14.36414.22
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
@@ -22,6 +22,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductCatalog.Application", "src\Application\ProductCatalog.Application\ProductCatalog.Application.csproj", "{7DD39DFB-4C1D-406F-9B47-61F4259FAC42}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductCatalog.Presenter", "src\Presenter\ProductCatalog.Presenter\ProductCatalog.Presenter.csproj", "{CB94ACF0-5C14-4FD5-9241-2AB3F5F18F9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductCatalog.UnitTests", "tests\ProductCatalog.UnitTests\ProductCatalog.UnitTests.csproj", "{76642211-ABAC-42D6-9C29-152FD0CB7A19}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{CB94ACF0-5C14-4FD5-9241-2AB3F5F18F9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CB94ACF0-5C14-4FD5-9241-2AB3F5F18F9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CB94ACF0-5C14-4FD5-9241-2AB3F5F18F9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{76642211-ABAC-42D6-9C29-152FD0CB7A19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{76642211-ABAC-42D6-9C29-152FD0CB7A19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{76642211-ABAC-42D6-9C29-152FD0CB7A19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{76642211-ABAC-42D6-9C29-152FD0CB7A19}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -58,6 +64,7 @@ Global
 		{D0F895C8-02EA-4D56-AFE8-ACE39F5D1412} = {8F984379-7910-4BD4-BF23-2CA0085AACA7}
 		{7DD39DFB-4C1D-406F-9B47-61F4259FAC42} = {19C8BAB4-099B-433B-9D17-3DE415BBE48E}
 		{CB94ACF0-5C14-4FD5-9241-2AB3F5F18F9F} = {679053F4-A05D-4FA4-9633-9B253ADB5A32}
+		{76642211-ABAC-42D6-9C29-152FD0CB7A19} = {1C3DEABC-6975-4722-8834-8A926F40E7F3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {381959ED-5569-45E9-A25E-B97C8F5BA512}

@@ -1,5 +1,4 @@
-﻿using ProductCatalog.Application.Command;
-using ProductCatalog.Domain.Entities;
+﻿using ProductCatalog.Application.DTOs;
 using ProductCatalog.Domain.Repositories;
 
 namespace ProductCatalog.Application.Handler
@@ -14,16 +13,28 @@ namespace ProductCatalog.Application.Handler
             _repository = repository;
         }
 
-        public async Task<Guid> Handle(
-            CreateProductCommand command)
+        public async Task<ProductResponse> Handle(Guid productId)
         {
-            var product = new Product(
-                command.Name,
-                command.Price);
+            var response = new ProductResponse();
+
+            var product = await _repository.GetByIdAsync(productId);
+
+            if (product is null)
+            {
+                response.Success = false;
+                response.Message = "Produto não encontrado";
+
+                return response;
+            }
 
             await _repository.DeleteAsync(product);
 
-            return product.Id;
+            response.Success = true;
+            response.Message = "Produto deletado com sucesso";
+
+            return response;
         }
+
     }
 }
+
