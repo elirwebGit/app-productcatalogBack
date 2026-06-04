@@ -34,10 +34,10 @@ namespace ProductCatalog.Domain.Entities
         private void Validate(string name, decimal price)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException("Product name is required");
+                throw new DomainException("Nome do Produto é obrigatório");
 
             if (price <= 0)
-                throw new DomainException("Price must be greater than zero");
+                throw new DomainException("Preço deve ser maior do que zero");
         }
     }
 }

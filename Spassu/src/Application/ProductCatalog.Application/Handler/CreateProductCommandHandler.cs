@@ -1,4 +1,5 @@
 ﻿using ProductCatalog.Application.Command;
+using ProductCatalog.Application.DTOs;
 using ProductCatalog.Domain.Entities;
 using ProductCatalog.Domain.Repositories;
 
@@ -14,16 +15,18 @@ namespace ProductCatalog.Application.Handler
             _repository = repository;
         }
 
-        public async Task<Guid> Handle(
+        public async Task<ProductResponse> Handle(
             CreateProductCommand command)
         {
+            var response = new ProductResponse();
             var product = new Product(
                 command.Name,
                 command.Price);
 
             await _repository.AddAsync(product);
-
-            return product.Id;
+            response.Message = "Produto adicionado com sucesso";
+            response.Success = true;
+            return response;
         }
     }
 }

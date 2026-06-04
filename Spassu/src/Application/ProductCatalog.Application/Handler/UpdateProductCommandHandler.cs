@@ -1,11 +1,6 @@
 ﻿using ProductCatalog.Application.Command;
-using ProductCatalog.Domain.Entities;
+using ProductCatalog.Application.DTOs;
 using ProductCatalog.Domain.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ProductCatalog.Application.Handler
 {
@@ -19,16 +14,28 @@ namespace ProductCatalog.Application.Handler
             _repository = repository;
         }
 
-        public async Task<Guid> Handle(
-            CreateProductCommand command)
+        public async Task<ProductResponse> Handle(Guid productId,
+            UpdateProductCommand command)
         {
-            var product = new Product(
-                command.Name,
-                command.Price);
+             var response = new ProductResponse();
+
+            var product = await _repository.GetByIdAsync(productId);
+
+            if (product is null)
+            {
+                response.Success = false;
+                response.Message = "Produto não encontrado";
+
+                return response;
+            }
+            product.Update(command.Name, command.Price);
 
             await _repository.UpdateAsync(product);
+            response.Success = true;
 
-            return product.Id;
+            response.Message = "Produto atualizado com sucesso";
+
+            return response;
         }
     }
 }
